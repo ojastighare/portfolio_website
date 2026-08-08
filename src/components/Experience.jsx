@@ -8,6 +8,7 @@ import {
   Rocket,
   Trophy,
   CheckCircle2,
+  Sparkles,
 } from "lucide-react";
 
 const timeline = [
@@ -57,56 +58,49 @@ const achievements = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-28">
+    <section id="experience" className="py-28 relative overflow-hidden">
+      {/* Ambient Backdrop Orbs */}
+      <div className="absolute top-1/3 left-10 w-96 h-96 rounded-full bg-violet-600/10 blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-cyan-500/10 blur-[150px] pointer-events-none" />
 
-      <div className="container">
+      <div className="container relative z-10">
 
         {/* Heading */}
-
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto"
         >
-
-          <p className="text-cyan-400 font-semibold tracking-widest mb-3">
-            MY JOURNEY
-          </p>
+          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-4 border border-cyan-500/30">
+            <Sparkles size={14} className="text-cyan-400" />
+            <span className="text-xs font-semibold tracking-widest text-cyan-300 uppercase">MY JOURNEY</span>
+          </div>
 
           <h2 className="section-title">
-
             Experience &
             <span className="gradient-text">
               {" "}Growth
             </span>
-
           </h2>
 
           <p className="section-subtitle mt-6">
-
             My journey from learning programming fundamentals
             to developing real-world applications and contributing
             to innovative software projects.
-
           </p>
-
         </motion.div>
 
         {/* Timeline */}
+        <div className="relative mt-16">
+          <div className="absolute left-5 md:left-8 top-4 bottom-4 w-[2px] bg-gradient-to-b from-violet-600 via-cyan-500 to-emerald-500 hidden md:block opacity-60" />
 
-        <div className="relative mt-20">
-
-          <div className="absolute left-5 top-0 bottom-0 w-[2px] bg-gradient-to-b from-violet-600 via-cyan-500 to-emerald-500 hidden md:block" />
-
-          <div className="space-y-10">
-
+          <div className="space-y-8">
             {timeline.map((item, index) => {
-
               const Icon = item.icon;
 
               return (
-
                 <motion.div
                   key={item.title}
                   initial={{
@@ -121,55 +115,46 @@ export default function Experience() {
                     once: true,
                   }}
                   transition={{
-                    delay: index * .1,
+                    delay: index * 0.1,
                   }}
-                  className="glass rounded-3xl p-8 md:ml-16 card-hover relative"
+                  whileHover={{
+                    x: 6,
+                  }}
+                  className="glass rounded-3xl p-8 md:ml-20 border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_15px_35px_rgba(6,182,212,0.15)] transition duration-300 relative"
                 >
-
-                  <div className="hidden md:flex absolute -left-[52px] top-10 w-10 h-10 rounded-full bg-black items-center justify-center border border-cyan-500">
-
-                    <div className={`w-8 h-8 rounded-full bg-gradient-to-r ${item.gradient}`} />
-
+                  {/* Glowing Node Marker */}
+                  <div className="hidden md:flex absolute -left-[54px] top-10 w-10 h-10 rounded-full bg-slate-950 items-center justify-center border-2 border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.5)] z-20">
+                    <div className={`w-5 h-5 rounded-full bg-gradient-to-r ${item.gradient}`} />
                   </div>
 
-                  <div className="flex flex-col md:flex-row gap-8">
-
+                  <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
                     <div
-                      className={`w-20 h-20 rounded-3xl bg-gradient-to-r ${item.gradient} flex items-center justify-center shrink-0`}
+                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-r ${item.gradient} flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/20`}
                     >
-                      <Icon className="text-white" size={36} />
+                      <Icon className="text-white" size={32} />
                     </div>
 
                     <div>
-
-                      <span className="inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-cyan-300 text-sm">
+                      <span className="inline-flex rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-1 text-cyan-300 text-xs font-semibold uppercase tracking-wider">
                         {item.year}
                       </span>
 
-                      <h3 className="text-3xl font-bold mt-5">
+                      <h3 className="text-2xl sm:text-3xl font-bold text-white mt-3">
                         {item.title}
                       </h3>
 
-                      <p className="text-gray-300 leading-8 mt-5">
+                      <p className="text-gray-300 leading-relaxed mt-3 text-base sm:text-lg">
                         {item.description}
                       </p>
-
                     </div>
-
                   </div>
-
                 </motion.div>
-
               );
-
             })}
-
           </div>
-
         </div>
 
         {/* Achievements */}
-
         <motion.div
           initial={{
             opacity: 0,
@@ -182,58 +167,45 @@ export default function Experience() {
           viewport={{
             once: true,
           }}
-          className="glass rounded-[35px] p-10 mt-24"
+          className="glass rounded-[35px] p-8 sm:p-10 mt-20 border border-white/10 hover:border-amber-500/40 shadow-2xl transition duration-300"
         >
-
-          <div className="flex items-center gap-5 mb-10">
-
-            <div className="w-16 h-16 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center">
-
-              <Trophy className="text-white" />
-
+          <div className="flex items-center gap-5 mb-8">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30 shrink-0">
+              <Trophy className="text-white" size={30} />
             </div>
 
             <div>
-
-              <h3 className="text-3xl font-bold">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white">
                 Achievements
               </h3>
 
-              <p className="text-gray-400">
+              <p className="text-gray-400 text-sm sm:text-base">
                 Milestones that define my journey.
               </p>
-
             </div>
-
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
-
+          <div className="grid md:grid-cols-2 gap-5">
             {achievements.map((item) => (
-
-              <div
+              <motion.div
                 key={item}
-                className="glass rounded-2xl p-6 flex gap-4 items-start card-hover"
+                whileHover={{ y: -4, scale: 1.01 }}
+                className="glass rounded-2xl p-5 flex gap-4 items-center border border-white/10 hover:border-emerald-400/50 hover:bg-emerald-500/5 transition duration-300"
               >
-
                 <CheckCircle2
-                  className="text-emerald-400 mt-1"
+                  className="text-emerald-400 shrink-0"
+                  size={20}
                 />
 
-                <p className="text-gray-300">
+                <p className="text-gray-200 font-semibold text-base">
                   {item}
                 </p>
-
-              </div>
-
+              </motion.div>
             ))}
-
           </div>
-
         </motion.div>
 
       </div>
-
     </section>
   );
 }

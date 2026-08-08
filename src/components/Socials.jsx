@@ -18,7 +18,7 @@ const socials = [
     value: "github.com/ojastighare",
     icon: Github,
     link: "https://github.com/ojastighare",
-    gradient: "from-gray-700 to-black",
+    gradient: "from-slate-700 to-slate-900",
   },
   {
     title: "LinkedIn",
@@ -47,22 +47,26 @@ export default function Socials() {
   return (
     <section
       id="contact"
-      className="py-28"
+      className="py-28 relative overflow-hidden"
     >
-      <div className="container">
+      {/* Background Ambient Glows */}
+      <div className="absolute top-1/3 right-10 w-96 h-96 rounded-full bg-violet-600/10 blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-10 left-10 w-96 h-96 rounded-full bg-cyan-500/10 blur-[150px] pointer-events-none" />
+
+      <div className="container relative z-10">
 
         {/* Heading */}
-
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto"
         >
-
-          <p className="text-cyan-400 font-semibold tracking-widest mb-3">
-            CONTACT
-          </p>
+          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-4 border border-cyan-500/30">
+            <Sparkles size={14} className="text-cyan-400" />
+            <span className="text-xs font-semibold tracking-widest text-cyan-300 uppercase">CONTACT</span>
+          </div>
 
           <h2 className="section-title">
             Let's Build Something
@@ -75,100 +79,88 @@ export default function Socials() {
             startup idea or collaboration,
             I'd love to hear from you.
           </p>
-
         </motion.div>
 
         {/* Main Layout */}
+        <div className="grid lg:grid-cols-5 gap-8 mt-16">
 
-        <div className="grid lg:grid-cols-5 gap-8 mt-20">
-
-          {/* Left */}
-
+          {/* Left Panel */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="glass rounded-[35px] p-10 lg:col-span-2"
+            className="glass rounded-[35px] p-8 sm:p-10 lg:col-span-2 border border-white/10 shadow-2xl flex flex-col justify-between"
           >
+            <div>
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-violet-600/30">
+                <Sparkles
+                  className="text-white"
+                  size={28}
+                />
+              </div>
 
-            <div className="w-20 h-20 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 flex items-center justify-center">
+              <h3 className="text-3xl sm:text-4xl font-black text-white mt-6 leading-tight">
+                Available for Opportunities
+              </h3>
 
-              <Sparkles
-                className="text-white"
-                size={34}
-              />
+              <p className="text-gray-300 leading-relaxed mt-4 text-base">
+                I'm currently looking for internships,
+                freelance work,
+                collaborations and exciting software
+                engineering opportunities.
+              </p>
 
+              <div className="mt-8 space-y-4">
+                <div className="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-white/5">
+                  <MapPin className="text-cyan-400 shrink-0" size={20} />
+                  <span className="text-gray-200 text-sm font-medium">
+                    Nagpur, Maharashtra, India
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-white/5">
+                  <Mail className="text-cyan-400 shrink-0" size={20} />
+                  <span className="text-gray-200 text-sm font-medium">
+                    ojastighare2005@gmail.com
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-4 p-3 rounded-2xl bg-white/5 border border-white/5">
+                  <Phone className="text-cyan-400 shrink-0" size={20} />
+                  <span className="text-gray-200 text-sm font-medium">
+                    +91 7507760073
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <h3 className="text-4xl font-bold mt-8">
-              Available for Opportunities
-            </h3>
-
-            <p className="text-gray-300 leading-8 mt-6">
-              I'm currently looking for internships,
-              freelance work,
-              collaborations and exciting software
-              engineering opportunities.
-            </p>
-
-            <div className="mt-10 space-y-5">
-
-              <div className="flex items-center gap-4">
-                <MapPin className="text-cyan-400" />
-                <span className="text-gray-300">
-                  Nagpur, Maharashtra, India
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <Mail className="text-cyan-400" />
-                <span className="text-gray-300">
-                  ojastighare2005@gmail.com
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <Phone className="text-cyan-400" />
-                <span className="text-gray-300">
-                  +91 7507760073
-                </span>
-              </div>
-
-            </div>
-
-            <div className="flex gap-4 mt-10">
-
+            <div className="flex flex-wrap gap-4 mt-8 pt-6 border-t border-white/10">
               <a
                 href="mailto:ojastighare2005@gmail.com"
-                className="btn-primary flex items-center gap-2"
+                className="btn-primary flex items-center gap-2 text-sm"
               >
-                <Mail size={18} />
+                <Mail size={16} />
                 Email Me
               </a>
 
               <a
                 href="/resume.pdf"
                 target="_blank"
-                className="btn-outline flex items-center gap-2"
+                rel="noopener noreferrer"
+                className="btn-outline flex items-center gap-2 text-sm"
               >
-                <Download size={18} />
+                <Download size={16} />
                 Resume
               </a>
-
             </div>
-
           </motion.div>
 
-          {/* Right */}
-
+          {/* Right Panel - Social Cards */}
           <div className="lg:col-span-3 grid md:grid-cols-2 gap-6">
-
             {socials.map((item, index) => {
-
               const Icon = item.icon;
 
               return (
-
                 <motion.a
                   key={item.title}
                   href={item.link}
@@ -186,45 +178,41 @@ export default function Socials() {
                     once: true,
                   }}
                   transition={{
-                    delay: index * .1,
+                    delay: index * 0.1,
                   }}
                   whileHover={{
-                    y: -10,
+                    y: -8,
                   }}
-                  className="glass rounded-3xl p-8 card-hover block"
+                  className="glass rounded-3xl p-8 border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_15px_35px_rgba(6,182,212,0.2)] transition duration-300 block flex flex-col justify-between"
                 >
-
-                  <div className="flex justify-between">
-
+                  <div className="flex justify-between items-center">
                     <div
-                      className={`w-16 h-16 rounded-2xl bg-gradient-to-r ${item.gradient} flex items-center justify-center`}
+                      className={`w-14 h-14 rounded-2xl bg-gradient-to-r ${item.gradient} flex items-center justify-center shadow-md`}
                     >
                       <Icon
                         className="text-white"
-                        size={28}
+                        size={26}
                       />
                     </div>
 
                     <ArrowUpRight
-                      className="text-cyan-400"
+                      className="text-cyan-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                      size={24}
                     />
-
                   </div>
 
-                  <h3 className="text-2xl font-bold mt-8">
-                    {item.title}
-                  </h3>
+                  <div className="mt-8">
+                    <h3 className="text-2xl font-bold text-white">
+                      {item.title}
+                    </h3>
 
-                  <p className="text-gray-400 mt-4 break-all">
-                    {item.value}
-                  </p>
-
+                    <p className="text-gray-300 mt-2 text-sm break-all font-medium">
+                      {item.value}
+                    </p>
+                  </div>
                 </motion.a>
-
               );
-
             })}
-
           </div>
 
         </div>

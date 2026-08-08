@@ -6,6 +6,7 @@ import {
   Briefcase,
   Award,
   CheckCircle2,
+  Sparkles,
 } from "lucide-react";
 
 const cards = [
@@ -13,19 +14,22 @@ const cards = [
     title: "Education",
     icon: GraduationCap,
     color: "text-cyan-400",
+    gradient: "from-cyan-500/20 via-violet-600/20 to-transparent",
+    borderColor: "hover:border-cyan-500/50",
     content: (
       <>
-        <p className="font-semibold text-white">
+        <p className="font-semibold text-white text-lg">
           B.Tech in Computer Science Engineering
         </p>
 
-        <p className="text-gray-400 mt-3">
+        <p className="text-gray-300 mt-3 leading-relaxed">
           G H Raisoni College of Engineering,
           <br />
           Nagpur
         </p>
 
-        <div className="mt-6 inline-flex rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-cyan-300 text-sm">
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-cyan-300 text-sm font-medium shadow-md shadow-cyan-500/10">
+          <Sparkles size={14} className="text-cyan-400" />
           Expected Graduation • 2028
         </div>
       </>
@@ -36,6 +40,8 @@ const cards = [
     title: "Experience",
     icon: Briefcase,
     color: "text-emerald-400",
+    gradient: "from-emerald-500/20 via-teal-600/20 to-transparent",
+    borderColor: "hover:border-emerald-500/50",
     content: (
       <div className="space-y-4">
         {[
@@ -45,12 +51,12 @@ const cards = [
           "Developed MealMeter Food Comparison Platform",
           "AI & Data Analytics Learning",
         ].map((item) => (
-          <div key={item} className="flex gap-3">
+          <div key={item} className="flex gap-3 items-center">
             <CheckCircle2
               size={18}
-              className="text-emerald-400 mt-1 shrink-0"
+              className="text-emerald-400 shrink-0"
             />
-            <p className="text-gray-300">{item}</p>
+            <p className="text-gray-300 text-sm sm:text-base font-medium">{item}</p>
           </div>
         ))}
       </div>
@@ -60,44 +66,41 @@ const cards = [
   {
     title: "Technical Achievements",
     icon: Award,
-    color: "text-yellow-400",
+    color: "text-amber-400",
+    gradient: "from-amber-500/20 via-orange-600/20 to-transparent",
+    borderColor: "hover:border-amber-500/50",
     content: (
       <div className="space-y-6">
-
-        <div>
+        <div className="p-3 rounded-2xl bg-white/5 border border-white/5 hover:border-amber-500/30 transition duration-300">
           <p className="font-semibold text-white">
             💻 Full Stack Development
           </p>
-
-          <p className="text-gray-400 mt-2">
+          <p className="text-gray-300 text-sm mt-1.5 leading-relaxed">
             Developed production-ready full-stack web applications
             using React, Node.js, Express and MongoDB with modern UI.
           </p>
         </div>
 
-        <div>
+        <div className="p-3 rounded-2xl bg-white/5 border border-white/5 hover:border-amber-500/30 transition duration-300">
           <p className="font-semibold text-white">
             📊 Research & Core CS
           </p>
-
-          <p className="text-gray-400 mt-2">
+          <p className="text-gray-300 text-sm mt-1.5 leading-relaxed">
             Authored research on AI in Healthcare and built a strong
             foundation in Data Structures, Algorithms and DBMS.
           </p>
         </div>
 
-        <div>
+        <div className="p-3 rounded-2xl bg-white/5 border border-white/5 hover:border-amber-500/30 transition duration-300">
           <p className="font-semibold text-white">
             🚀 Innovation
           </p>
-
-          <p className="text-gray-400 mt-2">
+          <p className="text-gray-300 text-sm mt-1.5 leading-relaxed">
             Working on real-world software projects,
             startup products and continuously learning
             modern technologies.
           </p>
         </div>
-
       </div>
     ),
   },
@@ -107,12 +110,15 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-28"
+      className="py-28 relative overflow-hidden"
     >
-      <div className="container">
+      {/* Background Ambient Glows */}
+      <div className="absolute top-1/4 right-0 w-80 h-80 rounded-full bg-cyan-500/10 blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-10 left-0 w-96 h-96 rounded-full bg-violet-600/10 blur-[150px] pointer-events-none" />
+
+      <div className="container relative z-10">
 
         {/* Heading */}
-
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -120,10 +126,10 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto"
         >
-
-          <p className="text-cyan-400 font-semibold tracking-widest mb-3">
-            ABOUT ME
-          </p>
+          <div className="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-4 border border-cyan-500/30">
+            <Sparkles size={14} className="text-cyan-400" />
+            <span className="text-xs font-semibold tracking-widest text-cyan-300 uppercase">ABOUT ME</span>
+          </div>
 
           <h2 className="section-title">
             Passionate Developer,
@@ -138,56 +144,44 @@ export default function About() {
             and Data Analytics. I enjoy building scalable applications,
             solving real-world problems and continuously learning
             emerging technologies.
-          </p><br></br>
-
+          </p>
         </motion.div>
 
         {/* Stats */}
-
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20"
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16"
         >
-
           {[
             ["20+", "Technologies"],
             ["5+", "Projects"],
             ["1+", "Internship"],
             ["100%", "Learning"],
           ].map(([number, label]) => (
-
             <motion.div
               key={label}
-              whileHover={{ y: -8 }}
-              className="glass rounded-3xl p-8 text-center card-hover"
+              whileHover={{ y: -8, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300 }}
+              className="glass rounded-3xl p-8 text-center border border-white/10 hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.25)] transition duration-300"
             >
-
-              <h3 className="text-4xl font-bold gradient-text">
+              <h3 className="text-4xl font-black gradient-text">
                 {number}
               </h3>
-
-              <p className="text-gray-400 mt-3">
+              <p className="text-gray-300 font-medium mt-3">
                 {label}
               </p>
-
             </motion.div>
-
           ))}
-
         </motion.div>
 
         {/* Cards */}
-
-        <div className="grid lg:grid-cols-3 gap-8 mt-20">
-
+        <div className="grid lg:grid-cols-3 gap-8 mt-16">
           {cards.map((card, index) => {
-
             const Icon = card.icon;
 
             return (
-
               <motion.div
                 key={card.title}
                 initial={{
@@ -207,34 +201,27 @@ export default function About() {
                 whileHover={{
                   y: -10,
                 }}
-                className="glass rounded-3xl p-8 card-hover h-full"
+                className={`glass rounded-3xl p-8 border border-white/10 ${card.borderColor} hover:shadow-2xl transition duration-300 h-full flex flex-col justify-between`}
               >
+                <div>
+                  <div className="flex items-center gap-5 mb-8">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/15 flex items-center justify-center shadow-inner">
+                      <Icon
+                        className={card.color}
+                        size={30}
+                      />
+                    </div>
 
-                <div className="flex items-center gap-5 mb-8">
-
-                  <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center">
-
-                    <Icon
-                      className={card.color}
-                      size={30}
-                    />
-
+                    <h3 className="text-2xl font-bold">
+                      {card.title}
+                    </h3>
                   </div>
 
-                  <h3 className="text-2xl font-bold">
-                    {card.title}
-                  </h3>
-
+                  {card.content}
                 </div>
-
-                {card.content}
-
               </motion.div>
-
             );
-
           })}
-
         </div>
 
       </div>

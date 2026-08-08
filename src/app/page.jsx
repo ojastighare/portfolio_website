@@ -12,7 +12,7 @@ import Skills from "@/components/Skills";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#FAFAFA] overflow-x-hidden">
+    <main className="min-h-screen bg-[#050816] text-slate-100 overflow-x-hidden">
       {/* Navigation */}
       <Navbar />
 
