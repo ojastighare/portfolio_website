@@ -59,7 +59,7 @@ const projects = [
 
     live: "#",
 
-    github: "https://github.com/ojastighare",
+    github: "https://github.com/ojastighare/real_estate_chatbot",
 
     featured: true,
   },
